@@ -26,6 +26,20 @@ public class ProvinceDAO {
         return list;
     }
 
+    public List<String> getDistinctRegions() throws SQLException {
+        List<String> list = new ArrayList<>();
+        String sql = "SELECT DISTINCT region FROM provinces WHERE region IS NOT NULL AND region <> '' ORDER BY region";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(rs.getString("region"));
+            }
+        }
+        return list;
+    }
+
     public Province getProvinceById(int provinceId) throws SQLException {
         String sql = "SELECT province_id, province_name, region, note FROM provinces WHERE province_id = ?";
 

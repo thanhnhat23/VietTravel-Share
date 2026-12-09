@@ -27,13 +27,14 @@ public class HomeServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-
         String keyword = ValidationUtil.safeTrim(req.getParameter("keyword"));
         int provinceId = ValidationUtil.parseIntOrDefault(req.getParameter("province_id"), 0);
         int categoryId = ValidationUtil.parseIntOrDefault(req.getParameter("category_id"), 0);
-        String region = provinceBO.normalizeRegion(req.getParameter("region"));
 
         try {
+            List<String> regions = provinceBO.getRegions();
+            String regionParam = ValidationUtil.safeTrim(req.getParameter("region"));
+            String region = regions.contains(regionParam) ? regionParam : "";
 
             List<Place> places = placeBO.searchApprovedPlaces(keyword, provinceId, categoryId, region);
             List<Province> provinces = provinceBO.getAllProvinces();
@@ -42,7 +43,7 @@ public class HomeServlet extends HttpServlet {
             req.setAttribute("places", places);
             req.setAttribute("provinces", provinces);
             req.setAttribute("categories", categories);
-            req.setAttribute("regions", provinceBO.getRegions());
+            req.setAttribute("regions", regions);
 
             req.setAttribute("keyword", keyword);
             req.setAttribute("provinceId", provinceId);

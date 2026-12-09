@@ -23,12 +23,10 @@
             </div>
 
             <div>
-                <h2 class="footer-heading">Khám phá theo miền</h2>
+                <h2 class="footer-heading">Khám phá</h2>
                 <ul class="footer-links">
-                    <li><a href="<%= footerCtx %>/home?region=Mi%E1%BB%81n%20B%E1%BA%AFc">Miền Bắc</a></li>
-                    <li><a href="<%= footerCtx %>/home?region=Mi%E1%BB%81n%20Trung">Miền Trung</a></li>
-                    <li><a href="<%= footerCtx %>/home?region=Mi%E1%BB%81n%20Nam">Miền Nam</a></li>
-                    <li><a href="<%= footerCtx %>/home">Tất cả địa điểm</a></li>
+                    <li><a href="<%= footerCtx %>/home">Trang chủ</a></li>
+                    <li><a href="<%= footerCtx %>/place-add">Chia sẻ địa điểm</a></li>
                 </ul>
             </div>
 

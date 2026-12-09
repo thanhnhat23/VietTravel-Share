@@ -48,18 +48,6 @@ public class PlaceBO {
         return user.isAdmin() || user.getUserId() == place.getUserId();
     }
 
-    public String getDefaultImageByCategory(int categoryId) {
-        switch (categoryId) {
-            case 1: return "assets/images/beach.jpg";
-            case 2: return "assets/images/mountain.jpg";
-            case 3: return "assets/images/heritage.jpg";
-            case 4: return "assets/images/food.jpg";
-            case 5: return "assets/images/eco.jpg";
-            case 6: return "assets/images/resort.jpg";
-            default: return "assets/images/default.jpg";
-        }
-    }
-
     public String addPlace(Place place, User currentUser) throws SQLException {
         if (currentUser == null) {
             return "Vui lòng đăng nhập để đăng địa điểm.";
@@ -74,11 +62,7 @@ public class PlaceBO {
         place.setAddress(ValidationUtil.safeTrim(place.getAddress()));
         place.setUserId(currentUser.getUserId());
 
-        if (ValidationUtil.isBlank(place.getImageUrl())) {
-            place.setImageUrl(getDefaultImageByCategory(place.getCategoryId()));
-        } else {
-            place.setImageUrl(ValidationUtil.safeTrim(place.getImageUrl()));
-        }
+        place.setImageUrl(ValidationUtil.safeTrim(place.getImageUrl()));
 
         if (currentUser.isAdmin()) {
             place.setStatus(normalizeStatus(place.getStatus(), "approved"));
@@ -105,9 +89,7 @@ public class PlaceBO {
         place.setAddress(ValidationUtil.safeTrim(place.getAddress()));
 
         if (ValidationUtil.isBlank(place.getImageUrl())) {
-            place.setImageUrl(!ValidationUtil.isBlank(existing.getImageUrl())
-                    ? existing.getImageUrl()
-                    : getDefaultImageByCategory(place.getCategoryId()));
+            place.setImageUrl(ValidationUtil.safeTrim(existing.getImageUrl()));
         } else {
             place.setImageUrl(ValidationUtil.safeTrim(place.getImageUrl()));
         }

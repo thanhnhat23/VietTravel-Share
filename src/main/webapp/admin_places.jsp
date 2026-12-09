@@ -133,12 +133,13 @@
                     </thead>
                     <tbody>
                         <% for (Place p : places) {
-                            String img = ValidationUtil.isBlank(p.getImageUrl())
-                                    ? "assets/images/default.jpg"
-                                    : p.getImageUrl();
-                            String imgSrc = (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("/"))
-                                    ? img
-                                    : (ctxPath + "/" + img);
+                            String img = ValidationUtil.safeTrim(p.getImageUrl());
+                            boolean hasImg = !img.isEmpty();
+                            String imgSrc = hasImg
+                                    ? ((img.startsWith("http://") || img.startsWith("https://") || img.startsWith("/"))
+                                            ? img
+                                            : (ctxPath + "/" + img))
+                                    : "";
                             String badgeClass = p.isApproved() ? "badge-approved"
                                     : (p.isRejected() ? "badge-rejected" : "badge-pending");
                             String badgeLabel = p.isApproved() ? "Đã duyệt"
@@ -147,9 +148,13 @@
                         <tr>
                             <td>
                                 <div class="table-place-cell">
-                                    <img src="<%= ValidationUtil.escapeHtml(imgSrc) %>"
-                                         alt="<%= ValidationUtil.escapeHtml(p.getTitle()) %>"
-                                         class="table-thumb">
+                                    <% if (hasImg) { %>
+                                        <img src="<%= ValidationUtil.escapeHtml(imgSrc) %>"
+                                             alt="<%= ValidationUtil.escapeHtml(p.getTitle()) %>"
+                                             class="table-thumb">
+                                    <% } else { %>
+                                        <span class="table-thumb thumb-empty">Ảnh</span>
+                                    <% } %>
                                     <div>
                                         <a href="<%= ctxPath %>/place-detail?id=<%= p.getPlaceId() %>" class="table-title">
                                             <%= ValidationUtil.escapeHtml(p.getTitle()) %>

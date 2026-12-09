@@ -1,4 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.net.URLEncoder" %>
+<%@ page import="java.nio.charset.StandardCharsets" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.Locale" %>
 <%@ page import="model.bean.Place" %>
@@ -16,6 +18,8 @@
     List<Province> provinces = (List<Province>) request.getAttribute("provinces");
     @SuppressWarnings("unchecked")
     List<Category> categories = (List<Category>) request.getAttribute("categories");
+    @SuppressWarnings("unchecked")
+    List<String> regions = (List<String>) request.getAttribute("regions");
 
     String keyword = request.getAttribute("keyword") != null
             ? String.valueOf(request.getAttribute("keyword"))
@@ -93,10 +97,13 @@
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="region" class="form-label">Vùng miền</label>
                     <select id="region" name="region" class="form-select">
-                        <option value="">Cả nước</option>
-                        <option value="Miền Bắc" <%= "Miền Bắc".equals(selectedRegion) ? "selected" : "" %>>Miền Bắc</option>
-                        <option value="Miền Trung" <%= "Miền Trung".equals(selectedRegion) ? "selected" : "" %>>Miền Trung</option>
-                        <option value="Miền Nam" <%= "Miền Nam".equals(selectedRegion) ? "selected" : "" %>>Miền Nam</option>
+                        <option value="">Tất cả vùng miền</option>
+                        <% if (regions != null) {
+                            for (String rg : regions) { %>
+                        <option value="<%= ValidationUtil.escapeHtml(rg) %>" <%= rg.equals(selectedRegion) ? "selected" : "" %>>
+                            <%= ValidationUtil.escapeHtml(rg) %>
+                        </option>
+                        <% } } %>
                     </select>
                 </div>
 
@@ -109,17 +116,19 @@
             </div>
         </form>
 
+        <% if (regions != null && !regions.isEmpty()) { %>
         <div class="region-pills" role="navigation" aria-label="Lọc nhanh theo vùng miền">
             <span class="region-pills-label">Lọc nhanh:</span>
             <a href="<%= ctxPath %>/home"
                class="pill-link <%= ValidationUtil.isBlank(selectedRegion) ? "active" : "" %>">Tất cả</a>
-            <a href="<%= ctxPath %>/home?region=Mi%E1%BB%81n%20B%E1%BA%AFc"
-               class="pill-link <%= "Miền Bắc".equals(selectedRegion) ? "active" : "" %>">Miền Bắc</a>
-            <a href="<%= ctxPath %>/home?region=Mi%E1%BB%81n%20Trung"
-               class="pill-link <%= "Miền Trung".equals(selectedRegion) ? "active" : "" %>">Miền Trung</a>
-            <a href="<%= ctxPath %>/home?region=Mi%E1%BB%81n%20Nam"
-               class="pill-link <%= "Miền Nam".equals(selectedRegion) ? "active" : "" %>">Miền Nam</a>
+            <% for (String rg : regions) {
+                String encodedRegion = URLEncoder.encode(rg, StandardCharsets.UTF_8);
+            %>
+            <a href="<%= ctxPath %>/home?region=<%= encodedRegion %>"
+               class="pill-link <%= rg.equals(selectedRegion) ? "active" : "" %>"><%= ValidationUtil.escapeHtml(rg) %></a>
+            <% } %>
         </div>
+        <% } %>
     </section>
 
     <div class="section-header">
@@ -161,21 +170,26 @@
     <% } else { %>
         <div class="places-grid">
             <% for (Place place : places) {
-                String img = ValidationUtil.isBlank(place.getImageUrl())
-                        ? "assets/images/default.jpg"
-                        : place.getImageUrl();
-                String imgSrc = (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("/"))
-                        ? img
-                        : (ctxPath + "/" + img);
+                String img = ValidationUtil.safeTrim(place.getImageUrl());
+                boolean hasImg = !img.isEmpty();
+                String imgSrc = hasImg
+                        ? ((img.startsWith("http://") || img.startsWith("https://") || img.startsWith("/"))
+                                ? img
+                                : (ctxPath + "/" + img))
+                        : "";
                 String ratingText = place.getReviewCount() > 0
                         ? String.format(Locale.US, "%.1f", place.getAvgRating())
                         : "Mới";
             %>
             <article class="place-card">
                 <a href="<%= ctxPath %>/place-detail?id=<%= place.getPlaceId() %>" class="place-card-media">
-                    <img src="<%= ValidationUtil.escapeHtml(imgSrc) %>"
-                         alt="<%= ValidationUtil.escapeHtml(place.getTitle()) %>"
-                         loading="lazy">
+                    <% if (hasImg) { %>
+                        <img src="<%= ValidationUtil.escapeHtml(imgSrc) %>"
+                             alt="<%= ValidationUtil.escapeHtml(place.getTitle()) %>"
+                             loading="lazy">
+                    <% } else { %>
+                        <span class="media-empty">Chưa có ảnh</span>
+                    <% } %>
                     <% if (!ValidationUtil.isBlank(place.getCategoryName())) { %>
                         <span class="place-card-category"><%= ValidationUtil.escapeHtml(place.getCategoryName()) %></span>
                     <% } %>

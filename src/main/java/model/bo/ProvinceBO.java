@@ -4,12 +4,9 @@ import model.bean.Province;
 import model.dao.ProvinceDAO;
 
 import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.List;
 
 public class ProvinceBO {
-
-    public static final List<String> REGIONS = Arrays.asList("Miền Bắc", "Miền Trung", "Miền Nam");
 
     private final ProvinceDAO provinceDAO = new ProvinceDAO();
 
@@ -24,15 +21,19 @@ public class ProvinceBO {
         return provinceDAO.getProvinceById(provinceId);
     }
 
-    public List<String> getRegions() {
-        return REGIONS;
+    public List<String> getRegions() throws SQLException {
+        return provinceDAO.getDistinctRegions();
     }
 
-    public String normalizeRegion(String region) {
+    public String normalizeRegion(String region) throws SQLException {
         if (region == null) {
             return "";
         }
         String r = region.trim();
-        return REGIONS.contains(r) ? r : "";
+        if (r.isEmpty()) {
+            return "";
+        }
+        List<String> validRegions = provinceDAO.getDistinctRegions();
+        return validRegions.contains(r) ? r : "";
     }
 }

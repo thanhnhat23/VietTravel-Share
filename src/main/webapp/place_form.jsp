@@ -35,26 +35,17 @@
             ? place.getCategoryId() : ValidationUtil.parseIntOrDefault(request.getParameter("category_id"), 0);
     String imageUrlVal = (place != null && !ValidationUtil.isBlank(place.getImageUrl()))
             ? place.getImageUrl()
-            : (!ValidationUtil.isBlank(request.getParameter("image_url"))
-                    ? request.getParameter("image_url")
-                    : "assets/images/default.jpg");
+            : ValidationUtil.safeTrim(request.getParameter("image_url"));
     String statusVal = (place != null && !ValidationUtil.isBlank(place.getStatus()))
             ? place.getStatus()
             : (isAdminUser ? "approved" : "pending");
 
-    String previewSrc = (imageUrlVal.startsWith("http://") || imageUrlVal.startsWith("https://") || imageUrlVal.startsWith("/"))
-            ? imageUrlVal
-            : (ctxPath + "/" + imageUrlVal);
-
-    String[][] presets = {
-        {"assets/images/beach.jpg", "Biển đảo"},
-        {"assets/images/mountain.jpg", "Núi rừng"},
-        {"assets/images/heritage.jpg", "Di sản văn hóa"},
-        {"assets/images/food.jpg", "Ẩm thực"},
-        {"assets/images/eco.jpg", "Sinh thái"},
-        {"assets/images/resort.jpg", "Nghỉ dưỡng"},
-        {"assets/images/default.jpg", "Mặc định"}
-    };
+    boolean hasImage = !ValidationUtil.isBlank(imageUrlVal);
+    String previewSrc = hasImage
+            ? ((imageUrlVal.startsWith("http://") || imageUrlVal.startsWith("https://") || imageUrlVal.startsWith("/"))
+                    ? imageUrlVal
+                    : (ctxPath + "/" + imageUrlVal))
+            : "";
 %>
 <%@ include file="/includes/header.jsp" %>
 
@@ -169,11 +160,19 @@
             </div>
 
             <aside class="surface-card" aria-label="Hình ảnh địa điểm">
-                <h2 style="margin: 0 0 1rem; font-size: 1.15rem;">Hình ảnh minh họa</h2>
+                <h2 style="margin: 0 0 1rem; font-size: 1.15rem;">Hình ảnh địa điểm</h2>
 
                 <div class="image-preview-box">
-                    <img id="imagePreview" src="<%= ValidationUtil.escapeHtml(previewSrc) %>" alt="Xem trước ảnh địa điểm">
+                    <img id="imagePreview"
+                         src="<%= ValidationUtil.escapeHtml(previewSrc) %>"
+                         alt="Xem trước ảnh địa điểm"
+                         style="<%= hasImage ? "" : "display:none;" %>">
+                    <div id="imageEmptyState" class="media-empty" style="<%= hasImage ? "display:none;" : "" %>">
+                        Chưa có ảnh
+                    </div>
                 </div>
+
+                <input type="hidden" name="image_url" value="<%= ValidationUtil.escapeHtml(imageUrlVal) %>">
 
                 <div class="form-group">
                     <label for="imageFile" class="form-label">Tải ảnh từ máy tính</label>
@@ -184,25 +183,6 @@
                            accept="image/*">
                     <span class="form-hint">Hỗ trợ JPG, PNG, WebP. Ảnh tải lên sẽ lưu vào thư mục <code>uploads/</code> và chỉ lưu chuỗi đường dẫn vào CSDL.</span>
                 </div>
-
-                <div class="form-group" style="margin-top: 1.25rem;">
-                    <span class="form-label">Hoặc chọn ảnh minh họa có sẵn</span>
-                    <div class="preset-gallery">
-                        <% for (String[] item : presets) {
-                            boolean checked = item[0].equals(imageUrlVal);
-                        %>
-                        <label class="preset-option <%= checked ? "is-selected" : "" %>">
-                            <input type="radio"
-                                   name="image_url"
-                                   value="<%= item[0] %>"
-                                   data-preview-src="<%= ctxPath %>/<%= item[0] %>"
-                                   <%= checked ? "checked" : "" %>>
-                            <img src="<%= ctxPath %>/<%= item[0] %>" alt="<%= item[1] %>" loading="lazy">
-                            <span><%= item[1] %></span>
-                        </label>
-                        <% } %>
-                    </div>
-                </div>
             </aside>
         </div>
     </form>
@@ -211,25 +191,8 @@
 <script>
     (function () {
         var preview = document.getElementById("imagePreview");
+        var emptyState = document.getElementById("imageEmptyState");
         var fileInput = document.getElementById("imageFile");
-        var presetRadios = document.querySelectorAll('input[name="image_url"]');
-
-        presetRadios.forEach(function (radio) {
-            radio.addEventListener("change", function () {
-                document.querySelectorAll(".preset-option").forEach(function (el) {
-                    el.classList.remove("is-selected");
-                });
-                if (radio.checked) {
-                    radio.closest(".preset-option").classList.add("is-selected");
-                    if (preview) {
-                        preview.src = radio.getAttribute("data-preview-src");
-                    }
-                    if (fileInput) {
-                        fileInput.value = "";
-                    }
-                }
-            });
-        });
 
         if (fileInput && preview) {
             fileInput.addEventListener("change", function () {
@@ -238,6 +201,8 @@
                 var reader = new FileReader();
                 reader.onload = function (ev) {
                     preview.src = ev.target.result;
+                    preview.style.display = "block";
+                    if (emptyState) emptyState.style.display = "none";
                 };
                 reader.readAsDataURL(file);
             });

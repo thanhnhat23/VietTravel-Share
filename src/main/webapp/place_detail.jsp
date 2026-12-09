@@ -58,12 +58,13 @@
             <a href="<%= ctxPath %>/home" class="btn btn-primary">Quay lại trang chủ</a>
         </div>
     <% } else {
-        String img = ValidationUtil.isBlank(place.getImageUrl())
-                ? "assets/images/default.jpg"
-                : place.getImageUrl();
-        String imgSrc = (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("/"))
-                ? img
-                : (ctxPath + "/" + img);
+        String img = ValidationUtil.safeTrim(place.getImageUrl());
+        boolean hasImg = !img.isEmpty();
+        String imgSrc = hasImg
+                ? ((img.startsWith("http://") || img.startsWith("https://") || img.startsWith("/"))
+                        ? img
+                        : (ctxPath + "/" + img))
+                : "";
         String statusClass = place.isApproved() ? "badge-approved"
                 : (place.isRejected() ? "badge-rejected" : "badge-pending");
         String statusLabel = place.isApproved() ? "Đã duyệt"
@@ -74,8 +75,12 @@
             <div>
                 <article class="detail-card">
                     <div class="detail-cover">
-                        <img src="<%= ValidationUtil.escapeHtml(imgSrc) %>"
-                             alt="<%= ValidationUtil.escapeHtml(place.getTitle()) %>">
+                        <% if (hasImg) { %>
+                            <img src="<%= ValidationUtil.escapeHtml(imgSrc) %>"
+                                 alt="<%= ValidationUtil.escapeHtml(place.getTitle()) %>">
+                        <% } else { %>
+                            <div class="media-empty">Chưa có ảnh minh họa</div>
+                        <% } %>
                     </div>
 
                     <div class="detail-badges">
