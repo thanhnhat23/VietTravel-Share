@@ -83,27 +83,27 @@ Tài liệu này dùng để **phân chia nhiệm vụ cho team xây dựng lạ
 - [x] `model/utils/DBConnection.java` — kết nối JDBC MySQL (`root` / `luongthanhnhat23`)
 - [x] `model/utils/ValidationUtil.java` — `isBlank`, `safeTrim`, `isValidEmail`, `parseIntOrDefault`, `escapeHtml`
 - [x] `model/bean/`: `User.java`, `Province.java`, `Category.java`, `Place.java`, `Review.java`
-- [ ] `model/dao/`: `UserDAO.java`, `ProvinceDAO.java`, `CategoryDAO.java`, `PlaceDAO.java`, `ReviewDAO.java`
-- [ ] `model/bo/`: `UserBO.java`, `ProvinceBO.java`, `CategoryBO.java`, `PlaceBO.java`, `ReviewBO.java`
+- [ ] `model/dao/`: `UserDAO.java`, `ProvinceDAO.java`, `CategoryDAO.java`, `PlaceDAO.java`, `ReviewDAO.java` *(đã xong `UserDAO`, `ProvinceDAO`, `PlaceDAO`, `ReviewDAO`; `CategoryDAO` mới có `getAllCategories`, chờ CRUD TV4)*
+- [ ] `model/bo/`: `UserBO.java`, `ProvinceBO.java`, `CategoryBO.java`, `PlaceBO.java`, `ReviewBO.java` *(đã xong `UserBO`, `ProvinceBO`, `PlaceBO`, `ReviewBO`; `CategoryBO` mới có `getAllCategories`, chờ CRUD TV4)*
 - [x] `middleware/`: `EncodingFilter.java`, `AuthFilter.java`, `AdminFilter.java`
 
 ### C. Tầng Controller (Servlets)
-- [ ] `HomeServlet` (`/`, `/home`)
-- [ ] `PlaceDetailServlet` (`/place-detail`)
-- [ ] `LoginServlet` (`/login`), `RegisterServlet` (`/register`), `LogoutServlet` (`/logout`)
-- [ ] `MyPlacesServlet` (`/my-places`)
-- [ ] `PlaceAddServlet` (`/place-add`), `PlaceEditServlet` (`/place-edit`), `PlaceDeleteServlet` (`/place-delete`)
-- [ ] `ReviewAddServlet` (`/review-add`)
+- [x] `HomeServlet` (`/`, `/home`)
+- [x] `PlaceDetailServlet` (`/place-detail`)
+- [x] `LoginServlet` (`/login`), `RegisterServlet` (`/register`), `LogoutServlet` (`/logout`)
+- [x] `MyPlacesServlet` (`/my-places`)
+- [x] `PlaceAddServlet` (`/place-add`), `PlaceEditServlet` (`/place-edit`), `PlaceDeleteServlet` (`/place-delete`)
+- [x] `ReviewAddServlet` (`/review-add`)
 - [ ] `AdminPlacesServlet` (`/admin/places`), `AdminCategoriesServlet` (`/admin/categories`), `AdminUsersServlet` (`/admin/users`)
 
 ### D. Tầng View (JSP & Assets)
-- [ ] `includes/header.jsp`, `includes/footer.jsp`
-- [ ] `assets/css/style.css` (responsive trên desktop & mobile)
-- [ ] `assets/images/*.svg` (7 ảnh minh họa nội bộ không cần internet)
-- [ ] `index.jsp`, `place_detail.jsp`
-- [ ] `login.jsp`, `register.jsp`
-- [ ] `my_places.jsp`, `place_form.jsp`
-- [ ] `admin_places.jsp`, `admin_categories.jsp`, `admin_users.jsp`
+- [x] `includes/header.jsp`, `includes/footer.jsp`
+- [x] `assets/css/style.css` (responsive trên desktop & mobile)
+- [x] `assets/images/*.jpg` (7 ảnh mẫu danh mục + 19 ảnh địa điểm riêng `assets/images/places/*.jpg`, hỗ trợ user upload vào `uploads/`)
+- [x] `index.jsp`, `place_detail.jsp`
+- [x] `login.jsp`, `register.jsp`
+- [x] `my_places.jsp`, `place_form.jsp`
+- [x] `admin_places.jsp`, `admin_categories.jsp`, `admin_users.jsp`
 
 ### E. Checklist kiểm thử nghiệm thu (QA)
 - [ ] **Guest**: Mở `/home` thấy danh sách địa điểm `approved`; lọc theo từng tỉnh trong 34 tỉnh, theo danh mục, theo vùng miền và từ khóa hoạt động đúng.

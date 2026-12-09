@@ -11,7 +11,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// Temporary integration implementation on dev for TV2/UI testing (TV3 will expand full CRUD)
 public class PlaceDAO {
 
     private static final String BASE_SELECT =
@@ -59,19 +58,37 @@ public class PlaceDAO {
         sql.append(GROUP_BY);
         sql.append("ORDER BY p.views DESC, p.created_at DESC");
 
-        List<Place> list = new ArrayList<>();
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
-            for (int i = 0; i < params.size(); i++) {
-                ps.setObject(i + 1, params.get(i));
-            }
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    list.add(mapPlace(rs));
-                }
-            }
+        return queryPlaces(sql.toString(), params);
+    }
+
+    public List<Place> getPlacesByUser(int userId) throws SQLException {
+        String sql = BASE_SELECT + "WHERE p.user_id = ? " + GROUP_BY + "ORDER BY p.created_at DESC, p.place_id DESC";
+        List<Object> params = new ArrayList<>();
+        params.add(userId);
+        return queryPlaces(sql, params);
+    }
+
+    public List<Place> getAllPlacesForAdmin(String keyword, String status) throws SQLException {
+        StringBuilder sql = new StringBuilder(BASE_SELECT);
+        sql.append("WHERE 1=1 ");
+        List<Object> params = new ArrayList<>();
+
+        if (!ValidationUtil.isBlank(keyword)) {
+            sql.append("AND (p.title LIKE ? OR u.fullname LIKE ? OR pr.province_name LIKE ?) ");
+            String like = "%" + keyword.trim() + "%";
+            params.add(like);
+            params.add(like);
+            params.add(like);
         }
-        return list;
+        if (!ValidationUtil.isBlank(status)) {
+            sql.append("AND p.status = ? ");
+            params.add(status.trim());
+        }
+
+        sql.append(GROUP_BY);
+        sql.append("ORDER BY FIELD(p.status, 'pending', 'approved', 'rejected'), p.created_at DESC, p.place_id DESC");
+
+        return queryPlaces(sql.toString(), params);
     }
 
     public Place getPlaceById(int placeId) throws SQLException {
@@ -95,6 +112,94 @@ public class PlaceDAO {
             ps.setInt(1, placeId);
             ps.executeUpdate();
         }
+    }
+
+    public boolean addPlace(Place place) throws SQLException {
+        String sql = "INSERT INTO places (title, description, address, image_url, province_id, category_id, user_id, status) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, place.getTitle());
+            ps.setString(2, place.getDescription());
+            ps.setString(3, place.getAddress());
+            ps.setString(4, place.getImageUrl());
+            ps.setInt(5, place.getProvinceId());
+            ps.setInt(6, place.getCategoryId());
+            ps.setInt(7, place.getUserId());
+            ps.setString(8, place.getStatus());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public boolean updatePlace(Place place) throws SQLException {
+        String sql = "UPDATE places SET title = ?, description = ?, address = ?, image_url = ?, "
+                + "province_id = ?, category_id = ?, status = ? WHERE place_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, place.getTitle());
+            ps.setString(2, place.getDescription());
+            ps.setString(3, place.getAddress());
+            ps.setString(4, place.getImageUrl());
+            ps.setInt(5, place.getProvinceId());
+            ps.setInt(6, place.getCategoryId());
+            ps.setString(7, place.getStatus());
+            ps.setInt(8, place.getPlaceId());
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public boolean updatePlaceStatus(int placeId, String status) throws SQLException {
+        String sql = "UPDATE places SET status = ? WHERE place_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, status);
+            ps.setInt(2, placeId);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public boolean deletePlace(int placeId) throws SQLException {
+        String sql = "DELETE FROM places WHERE place_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, placeId);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public int countByStatus(String status) throws SQLException {
+        boolean filterStatus = !ValidationUtil.isBlank(status);
+        String sql = filterStatus
+                ? "SELECT COUNT(*) FROM places WHERE status = ?"
+                : "SELECT COUNT(*) FROM places";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            if (filterStatus) {
+                ps.setString(1, status.trim());
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        }
+        return 0;
+    }
+
+    private List<Place> queryPlaces(String sql, List<Object> params) throws SQLException {
+        List<Place> list = new ArrayList<>();
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(mapPlace(rs));
+                }
+            }
+        }
+        return list;
     }
 
     private Place mapPlace(ResultSet rs) throws SQLException {
