@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.viettravel</groupId>
-    <artifactId>ChiaSeDiaDiemDuLich</artifactId>
+    <artifactId>VietTravel-Share</artifactId>
     <version>1.0</version>
     <packaging>war</packaging>
     <name>VietTravel Share</name>
@@ -34,6 +34,6 @@
     </dependencies>
 
     <build>
-        <finalName>ChiaSeDiaDiemDuLich</finalName>
+        <finalName>VietTravel-Share</finalName>
     </build>
 </project>
