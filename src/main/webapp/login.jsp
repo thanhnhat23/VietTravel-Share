@@ -18,23 +18,8 @@
 <div class="container">
     <div class="auth-wrapper">
         <div class="auth-shell">
-            <aside class="auth-aside">
-                <div>
-                    <span class="hero-eyebrow" style="margin-bottom: 0.5rem;">VietTravel Share</span>
-                    <h2>Chào mừng trở lại hành trình khám phá</h2>
-                    <p>Đăng nhập để chia sẻ những tọa độ du lịch yêu thích và gửi đánh giá thực tế cùng cộng đồng.</p>
-
-                    <ul class="auth-highlights">
-                        <li>&#10003; Đăng bài viết kèm hình ảnh địa điểm</li>
-                        <li>&#10003; Theo dõi trạng thái duyệt bài minh bạch</li>
-                        <li>&#10003; Chấm sao và bình luận trải nghiệm thực tế</li>
-                    </ul>
-                </div>
-            </aside>
-
             <section class="auth-panel" aria-labelledby="login-heading">
                 <h1 id="login-heading">Đăng nhập</h1>
-                <p class="auth-panel-sub">Nhập tài khoản thành viên hoặc quản trị viên của bạn.</p>
 
                 <% if (justRegistered) { %>
                     <div class="alert alert-success" role="status">
@@ -48,7 +33,7 @@
                     </div>
                 <% } %>
 
-                <form action="<%= ctxPath %>/login" method="post">
+                <form action="<%= ctxPath %>/login" method="post" style="margin-top: 1.25rem;">
                     <div class="form-group">
                         <label for="username" class="form-label">Tên đăng nhập <span class="required-mark">*</span></label>
                         <input type="text"
@@ -76,7 +61,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 0.5rem;">
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 0.75rem;">
                         Đăng nhập
                     </button>
                 </form>

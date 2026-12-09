@@ -13,14 +13,10 @@
     }
     User currentUser = (session != null) ? (User) session.getAttribute("user") : null;
     String userDisplayName = "";
-    String userInitial = "U";
     if (currentUser != null) {
         userDisplayName = !ValidationUtil.isBlank(currentUser.getFullname())
                 ? currentUser.getFullname()
                 : currentUser.getUsername();
-        if (!ValidationUtil.isBlank(userDisplayName)) {
-            userInitial = userDisplayName.trim().substring(0, 1).toUpperCase();
-        }
     }
 %>
 <!DOCTYPE html>
@@ -101,13 +97,7 @@
                         Đăng ký
                     </a>
                 <% } else { %>
-                    <span class="user-pill">
-                        <span class="user-avatar" aria-hidden="true"><%= ValidationUtil.escapeHtml(userInitial) %></span>
-                        <span><%= ValidationUtil.escapeHtml(userDisplayName) %></span>
-                        <% if (currentUser.isAdmin()) { %>
-                            <span class="role-tag">Admin</span>
-                        <% } %>
-                    </span>
+                    <span class="user-greeting">Welcome, <strong><%= ValidationUtil.escapeHtml(userDisplayName) %></strong></span>
                     <a href="<%= ctx %>/logout" class="btn btn-outline btn-sm">
                         Đăng xuất
                     </a>

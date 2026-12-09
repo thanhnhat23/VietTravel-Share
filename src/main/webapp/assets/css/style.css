@@ -37,8 +37,8 @@
     --status-info-ink: #164E78;
     --status-info-border: #C1DCF0;
 
-    --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
 
     --radius-sm: 2px;
     --radius-md: 3px;
@@ -235,40 +235,15 @@ main.page-main {
     gap: 0.625rem;
 }
 
-.user-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.75rem 0.35rem 0.4rem;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-pill);
-    font-size: 0.875rem;
+.user-greeting {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+}
+
+.user-greeting strong {
     color: var(--ink-primary);
-}
-
-.user-avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--brand-primary);
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 0.8rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-transform: uppercase;
-}
-
-.role-tag {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 0.12rem 0.45rem;
-    border-radius: var(--radius-pill);
-    background: var(--accent-soft);
-    color: var(--accent-hover);
+    font-weight: 600;
 }
 
 .btn {
@@ -1074,57 +1049,19 @@ main.page-main {
 
 .auth-shell {
     width: 100%;
-    max-width: 920px;
+    max-width: 440px;
     background: var(--bg-surface);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    box-shadow: var(--shadow-sm);
 }
 
-.auth-aside {
-    background: linear-gradient(155deg, var(--bg-hero-deep) 0%, var(--bg-hero) 100%);
-    color: var(--ink-on-dark);
-    padding: 2.5rem 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.5rem;
-}
-
-.auth-aside h2 {
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    margin: 0 0 0.75rem;
-    line-height: 1.25;
-}
-
-.auth-aside p {
-    margin: 0;
-    font-size: 0.9375rem;
-    color: rgba(247, 250, 249, 0.84);
-}
-
-.auth-highlights {
-    list-style: none;
-    padding: 0;
-    margin: 1.25rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    font-size: 0.88rem;
-}
-
-.auth-highlights li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+.auth-shell-wide {
+    max-width: 520px;
 }
 
 .auth-panel {
-    padding: 2.25rem 2.25rem;
+    padding: 2rem;
 }
 
 .auth-panel h1 {

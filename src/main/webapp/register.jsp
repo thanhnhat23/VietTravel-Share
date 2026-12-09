@@ -21,27 +21,9 @@
 
 <div class="container">
     <div class="auth-wrapper">
-        <div class="auth-shell">
-            <aside class="auth-aside">
-                <div>
-                    <span class="hero-eyebrow" style="margin-bottom: 0.5rem;">Tham gia cộng đồng</span>
-                    <h2>Tạo tài khoản VietTravel Share</h2>
-                    <p>Cùng đóng góp những điểm đến ấn tượng tại quê hương bạn và lưu giữ nhật ký hành trình khắp Việt Nam.</p>
-
-                    <ul class="auth-highlights">
-                        <li>&#10003; Miễn phí hoàn toàn cho mọi du khách</li>
-                        <li>&#10003; Quản lý danh sách bài đăng cá nhân dễ dàng</li>
-                        <li>&#10003; Đóng góp đánh giá sao đáng tin cậy</li>
-                    </ul>
-                </div>
-                <p style="font-size: 0.82rem; opacity: 0.8;">
-                    Tên đăng nhập từ 3 ký tự, mật khẩu tối thiểu 4 ký tự.
-                </p>
-            </aside>
-
+        <div class="auth-shell auth-shell-wide">
             <section class="auth-panel" aria-labelledby="register-heading">
-                <h1 id="register-heading">Đăng ký thành viên</h1>
-                <p class="auth-panel-sub">Điền thông tin cơ bản bên dưới để bắt đầu.</p>
+                <h1 id="register-heading">Đăng ký</h1>
 
                 <% if (!ValidationUtil.isBlank(errorMsg)) { %>
                     <div class="alert alert-error" role="alert">
@@ -51,7 +33,7 @@
 
                 <div id="clientError" class="alert alert-error" role="alert" style="display: none;"></div>
 
-                <form action="<%= ctxPath %>/register" method="post" id="registerForm">
+                <form action="<%= ctxPath %>/register" method="post" id="registerForm" style="margin-top: 1.25rem;">
                     <div class="form-group">
                         <label for="fullname" class="form-label">Họ và tên <span class="required-mark">*</span></label>
                         <input type="text"
@@ -59,7 +41,7 @@
                                name="fullname"
                                class="form-control"
                                required
-                               placeholder="Ví dụ: Nguyễn Minh Anh"
+                               placeholder="Nhập họ và tên"
                                value="<%= ValidationUtil.escapeHtml(fullnameVal) %>">
                     </div>
 
@@ -115,8 +97,8 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 0.5rem;">
-                        Tạo tài khoản
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top: 0.75rem;">
+                        Đăng ký
                     </button>
                 </form>
 
