@@ -138,7 +138,11 @@
                         </div>
                     </div>
 
-                    <% if (loginUser != null) { %>
+                    <%
+                        Boolean canReviewAttr = (Boolean) request.getAttribute("canReview");
+                        boolean canReview = (canReviewAttr != null) ? canReviewAttr : (loginUser != null && place.isApproved());
+                        if (canReview) {
+                    %>
                         <form action="<%= ctxPath %>/review-add" method="post" style="margin-bottom: 1.5rem;">
                             <input type="hidden" name="place_id" value="<%= place.getPlaceId() %>">
 
