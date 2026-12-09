@@ -83,8 +83,8 @@ Tài liệu này dùng để **phân chia nhiệm vụ cho team xây dựng lạ
 - [x] `model/utils/DBConnection.java` — kết nối JDBC MySQL (`root` / `luongthanhnhat23`)
 - [x] `model/utils/ValidationUtil.java` — `isBlank`, `safeTrim`, `isValidEmail`, `parseIntOrDefault`, `escapeHtml`
 - [x] `model/bean/`: `User.java`, `Province.java`, `Category.java`, `Place.java`, `Review.java`
-- [ ] `model/dao/`: `UserDAO.java`, `ProvinceDAO.java`, `CategoryDAO.java`, `PlaceDAO.java`, `ReviewDAO.java` *(đã xong `UserDAO`, `ProvinceDAO`, `PlaceDAO`, `ReviewDAO`; `CategoryDAO` mới có `getAllCategories`, chờ CRUD TV4)*
-- [ ] `model/bo/`: `UserBO.java`, `ProvinceBO.java`, `CategoryBO.java`, `PlaceBO.java`, `ReviewBO.java` *(đã xong `UserBO`, `ProvinceBO`, `PlaceBO`, `ReviewBO`; `CategoryBO` mới có `getAllCategories`, chờ CRUD TV4)*
+- [x] `model/dao/`: `UserDAO.java`, `ProvinceDAO.java`, `CategoryDAO.java`, `PlaceDAO.java`, `ReviewDAO.java`
+- [x] `model/bo/`: `UserBO.java`, `ProvinceBO.java`, `CategoryBO.java`, `PlaceBO.java`, `ReviewBO.java`
 - [x] `middleware/`: `EncodingFilter.java`, `AuthFilter.java`, `AdminFilter.java`
 
 ### C. Tầng Controller (Servlets)
@@ -94,7 +94,7 @@ Tài liệu này dùng để **phân chia nhiệm vụ cho team xây dựng lạ
 - [x] `MyPlacesServlet` (`/my-places`)
 - [x] `PlaceAddServlet` (`/place-add`), `PlaceEditServlet` (`/place-edit`), `PlaceDeleteServlet` (`/place-delete`)
 - [x] `ReviewAddServlet` (`/review-add`)
-- [ ] `AdminPlacesServlet` (`/admin/places`), `AdminCategoriesServlet` (`/admin/categories`), `AdminUsersServlet` (`/admin/users`)
+- [x] `AdminPlacesServlet` (`/admin/places`), `AdminCategoriesServlet` (`/admin/categories`), `AdminUsersServlet` (`/admin/users`)
 
 ### D. Tầng View (JSP & Assets)
 - [x] `includes/header.jsp`, `includes/footer.jsp`

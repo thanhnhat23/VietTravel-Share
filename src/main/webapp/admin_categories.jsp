@@ -10,9 +10,14 @@
     @SuppressWarnings("unchecked")
     List<Category> categories = (List<Category>) request.getAttribute("categories");
     Category editCategory = (Category) request.getAttribute("editCategory");
+    Category formCategory = (Category) request.getAttribute("formCategory");
     boolean isEditing = (editCategory != null && editCategory.getCategoryId() > 0);
+    Category activeCat = (formCategory != null) ? formCategory : editCategory;
 
-    String successMsg = (String) request.getAttribute("success");
+    String successMsg = (String) request.getAttribute("message");
+    if (ValidationUtil.isBlank(successMsg)) {
+        successMsg = (String) request.getAttribute("success");
+    }
     String errorMsg = (String) request.getAttribute("error");
 %>
 <%@ include file="/includes/header.jsp" %>
@@ -59,7 +64,7 @@
                            required
                            maxlength="100"
                            placeholder="Ví dụ: Biển đảo, Du lịch tâm linh..."
-                           value="<%= isEditing ? ValidationUtil.escapeHtml(editCategory.getCategoryName()) : "" %>">
+                           value="<%= activeCat != null ? ValidationUtil.escapeHtml(activeCat.getCategoryName()) : "" %>">
                 </div>
 
                 <div class="form-group">
@@ -70,7 +75,7 @@
                            class="form-control"
                            maxlength="255"
                            placeholder="Mô tả ngắn gọn về nhóm địa điểm này"
-                           value="<%= isEditing ? ValidationUtil.escapeHtml(editCategory.getDescription()) : "" %>">
+                           value="<%= activeCat != null ? ValidationUtil.escapeHtml(activeCat.getDescription()) : "" %>">
                 </div>
             </div>
 
@@ -110,7 +115,7 @@
                             <td><%= !ValidationUtil.isBlank(c.getDescription()) ? ValidationUtil.escapeHtml(c.getDescription()) : "—" %></td>
                             <td>
                                 <div class="action-group">
-                                    <a href="<%= ctxPath %>/admin/categories?editId=<%= c.getCategoryId() %>" class="btn btn-outline btn-sm">Sửa</a>
+                                    <a href="<%= ctxPath %>/admin/categories?edit=<%= c.getCategoryId() %>" class="btn btn-outline btn-sm">Sửa</a>
                                     <form action="<%= ctxPath %>/admin/categories" method="post" class="inline-form"
                                           onsubmit="return confirm('Xóa danh mục này? Nếu đang có địa điểm sử dụng, hệ thống sẽ báo lỗi an toàn.');">
                                         <input type="hidden" name="action" value="delete">

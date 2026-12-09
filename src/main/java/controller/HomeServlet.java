@@ -68,7 +68,7 @@ public class HomeServlet extends HttpServlet {
     static String formatDbError(SQLException e) {
         String msg = (e != null && e.getMessage() != null) ? e.getMessage() : "";
         if (msg.contains("Unknown database") || msg.contains("doesn't exist")) {
-            return "Chưa import cơ sở dữ liệu travel_share. Vui lòng import file database/travel_share.sql vào MySQL rồi tải lại trang.";
+            return "Chưa import cơ sở dữ liệu.";
         }
         return "Không thể kết nối cơ sở dữ liệu MySQL. Vui lòng kiểm tra dịch vụ MySQL và cấu hình kết nối.";
     }

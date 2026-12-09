@@ -17,7 +17,10 @@
             ? String.valueOf(request.getAttribute("status"))
             : ValidationUtil.safeTrim(request.getParameter("status"));
 
-    String successMsg = (String) request.getAttribute("success");
+    String successMsg = (String) request.getAttribute("message");
+    if (ValidationUtil.isBlank(successMsg)) {
+        successMsg = (String) request.getAttribute("success");
+    }
     String errorMsg = (String) request.getAttribute("error");
 
     int totalPlaces = request.getAttribute("totalPlaces") != null
@@ -27,8 +30,10 @@
             ? ValidationUtil.parseIntOrDefault(String.valueOf(request.getAttribute("pendingCount")), 0) : 0;
     int approvedCount = request.getAttribute("approvedCount") != null
             ? ValidationUtil.parseIntOrDefault(String.valueOf(request.getAttribute("approvedCount")), 0) : 0;
-    int totalUsers = request.getAttribute("totalUsers") != null
-            ? ValidationUtil.parseIntOrDefault(String.valueOf(request.getAttribute("totalUsers")), 0) : 0;
+    int totalUsers = request.getAttribute("userCount") != null
+            ? ValidationUtil.parseIntOrDefault(String.valueOf(request.getAttribute("userCount")), 0)
+            : (request.getAttribute("totalUsers") != null
+                    ? ValidationUtil.parseIntOrDefault(String.valueOf(request.getAttribute("totalUsers")), 0) : 0);
 
     if (request.getAttribute("pendingCount") == null && places != null) {
         for (Place p : places) {

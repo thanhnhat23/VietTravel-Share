@@ -14,7 +14,10 @@
     User adminUser = (session != null) ? (User) session.getAttribute("user") : null;
     int adminId = (adminUser != null) ? adminUser.getUserId() : -1;
 
-    String successMsg = (String) request.getAttribute("success");
+    String successMsg = (String) request.getAttribute("message");
+    if (ValidationUtil.isBlank(successMsg)) {
+        successMsg = (String) request.getAttribute("success");
+    }
     String errorMsg = (String) request.getAttribute("error");
     SimpleDateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 %>
@@ -146,7 +149,7 @@
                             <td><%= u.getCreatedAt() != null ? df.format(u.getCreatedAt()) : "—" %></td>
                             <td>
                                 <div class="action-group">
-                                    <a href="<%= ctxPath %>/admin/users?editId=<%= u.getUserId() %>" class="btn btn-outline btn-sm">Sửa</a>
+                                    <a href="<%= ctxPath %>/admin/users?edit=<%= u.getUserId() %>" class="btn btn-outline btn-sm">Sửa</a>
                                     <% if (isSelf) { %>
                                         <button type="button" class="btn btn-danger btn-sm" disabled title="Không thể tự xóa tài khoản đang đăng nhập">
                                             Xóa
