@@ -70,9 +70,8 @@ public class LoginServlet extends HttpServlet {
             }
 
         } catch (SQLException e) {
-            throw new ServletException(
-                    "Lỗi khi xử lý đăng nhập", e
-            );
+            request.setAttribute("error", HomeServlet.formatDbError(e));
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
         }
     }
 }

@@ -12,6 +12,8 @@ import model.bean.User;
 import model.bo.PlaceBO;
 
 import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Collections;
 import java.util.List;
 
 @WebServlet("/my-places")
@@ -32,6 +34,9 @@ public class MyPlacesServlet extends HttpServlet {
         try {
             List<Place> places = placeBO.getPlacesByUser(user.getUserId());
             req.setAttribute("places", places);
+        } catch (SQLException e) {
+            req.setAttribute("places", Collections.emptyList());
+            req.setAttribute("error", HomeServlet.formatDbError(e));
         } catch (Exception e) {
             throw new ServletException("Lỗi khi tải danh sách bài viết của bạn", e);
         }

@@ -15,6 +15,7 @@ import model.bo.ReviewBO;
 import model.utils.ValidationUtil;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.List;
 
 @WebServlet("/place-detail")
@@ -59,6 +60,8 @@ public class PlaceDetailServlet extends HttpServlet {
             req.setAttribute("canModify", canModify);
 
             req.setAttribute("canReview", user != null && place.isApproved());
+        } catch (SQLException e) {
+            req.setAttribute("error", HomeServlet.formatDbError(e));
         } catch (Exception e) {
             throw new ServletException("Lỗi khi tải chi tiết địa điểm", e);
         }

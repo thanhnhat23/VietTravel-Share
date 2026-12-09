@@ -39,6 +39,7 @@
             || selectedCategoryId > 0
             || !ValidationUtil.isBlank(selectedRegion);
     int totalResults = (places != null) ? places.size() : 0;
+    String errorMsg = (String) request.getAttribute("error");
 %>
 <%@ include file="/includes/header.jsp" %>
 
@@ -130,6 +131,12 @@
         </div>
         <% } %>
     </section>
+
+    <% if (!ValidationUtil.isBlank(errorMsg)) { %>
+        <div class="alert alert-warning" role="alert" style="margin-top: 1.25rem;">
+            <%= ValidationUtil.escapeHtml(errorMsg) %>
+        </div>
+    <% } %>
 
     <div class="section-header">
         <div>

@@ -56,9 +56,8 @@ public class RegisterServlet extends HttpServlet {
             }
 
         } catch (SQLException e) {
-            throw new ServletException(
-                    "Lỗi khi xử lý đăng ký tài khoản", e
-            );
+            request.setAttribute("error", HomeServlet.formatDbError(e));
+            request.getRequestDispatcher("/register.jsp").forward(request, response);
         }
     }
 }
