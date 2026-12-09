@@ -67,25 +67,25 @@ Tài liệu này dùng để **phân chia nhiệm vụ cho team xây dựng lạ
 ## 3. Danh sách công việc chi tiết (TODO Checklist)
 
 ### A. Cơ sở dữ liệu & Seed data (34 tỉnh thành)
-- [ ] Tạo database `travel_share` chuẩn `utf8mb4_unicode_ci`
-- [ ] Tạo bảng `users`, `provinces`, `categories`, `places`, `reviews` kèm khóa ngoại đầy đủ
-- [ ] Seed đủ **34 tỉnh, thành phố sau sáp nhập 2025**:
-  - [ ] 6 TP trực thuộc TW: TP. Hà Nội, TP. Hồ Chí Minh, TP. Hải Phòng, TP. Đà Nẵng, TP. Cần Thơ, TP. Huế
-  - [ ] 13 tỉnh Miền Bắc: Tuyên Quang, Cao Bằng, Lào Cai, Thái Nguyên, Lai Châu, Điện Biên, Sơn La, Lạng Sơn, Phú Thọ, Bắc Ninh, Quảng Ninh, Hưng Yên, Ninh Bình
-  - [ ] 9 tỉnh Miền Trung: Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị, Quảng Ngãi, Gia Lai, Khánh Hòa, Lâm Đồng, Đắk Lắk
-  - [ ] 6 tỉnh Miền Nam: Đồng Nai, Tây Ninh, Vĩnh Long, Đồng Tháp, An Giang, Cà Mau
-- [ ] Seed 6 danh mục du lịch mặc định
-- [ ] Seed 5 tài khoản mẫu (`admin` + 4 `user`)
-- [ ] Seed tối thiểu 15–19 địa điểm mẫu đủ 3 trạng thái (`approved`, `pending`, `rejected`)
-- [ ] Seed bình luận & đánh giá mẫu
+- [x] Tạo database `travel_share` chuẩn `utf8mb4_unicode_ci`
+- [x] Tạo bảng `users`, `provinces`, `categories`, `places`, `reviews` kèm khóa ngoại đầy đủ
+- [x] Seed đủ **34 tỉnh, thành phố sau sáp nhập 2025**:
+  - [x] 6 TP trực thuộc TW: TP. Hà Nội, TP. Hồ Chí Minh, TP. Hải Phòng, TP. Đà Nẵng, TP. Cần Thơ, TP. Huế
+  - [x] 13 tỉnh Miền Bắc: Tuyên Quang, Cao Bằng, Lào Cai, Thái Nguyên, Lai Châu, Điện Biên, Sơn La, Lạng Sơn, Phú Thọ, Bắc Ninh, Quảng Ninh, Hưng Yên, Ninh Bình
+  - [x] 9 tỉnh Miền Trung: Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Trị, Quảng Ngãi, Gia Lai, Khánh Hòa, Lâm Đồng, Đắk Lắk
+  - [x] 6 tỉnh Miền Nam: Đồng Nai, Tây Ninh, Vĩnh Long, Đồng Tháp, An Giang, Cà Mau
+- [x] Seed 6 danh mục du lịch mặc định
+- [x] Seed 5 tài khoản mẫu (`admin` + 4 `user`)
+- [x] Seed tối thiểu 15–19 địa điểm mẫu đủ 3 trạng thái (`approved`, `pending`, `rejected`)
+- [x] Seed bình luận & đánh giá mẫu
 
 ### B. Tầng Model & Middleware
-- [ ] `model/utils/DBConnection.java` — kết nối JDBC MySQL (`root` / `luongthanhnhat23`)
-- [ ] `model/utils/ValidationUtil.java` — `isBlank`, `safeTrim`, `isValidEmail`, `parseIntOrDefault`, `escapeHtml`
-- [ ] `model/bean/`: `User.java`, `Province.java`, `Category.java`, `Place.java`, `Review.java`
+- [x] `model/utils/DBConnection.java` — kết nối JDBC MySQL (`root` / `luongthanhnhat23`)
+- [x] `model/utils/ValidationUtil.java` — `isBlank`, `safeTrim`, `isValidEmail`, `parseIntOrDefault`, `escapeHtml`
+- [x] `model/bean/`: `User.java`, `Province.java`, `Category.java`, `Place.java`, `Review.java`
 - [ ] `model/dao/`: `UserDAO.java`, `ProvinceDAO.java`, `CategoryDAO.java`, `PlaceDAO.java`, `ReviewDAO.java`
 - [ ] `model/bo/`: `UserBO.java`, `ProvinceBO.java`, `CategoryBO.java`, `PlaceBO.java`, `ReviewBO.java`
-- [ ] `middleware/`: `EncodingFilter.java`, `AuthFilter.java`, `AdminFilter.java`
+- [x] `middleware/`: `EncodingFilter.java`, `AuthFilter.java`, `AdminFilter.java`
 
 ### C. Tầng Controller (Servlets)
 - [ ] `HomeServlet` (`/`, `/home`)
