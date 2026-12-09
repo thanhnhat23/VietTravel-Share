@@ -17,12 +17,11 @@ import model.utils.ValidationUtil;
 
 import java.io.IOException;
 
-// Chỉnh sửa địa điểm (chỉ chủ bài hoặc Admin mới được sửa)
 @WebServlet("/place-edit")
 @MultipartConfig(
-        fileSizeThreshold = 1024 * 1024,      // 1 MB
-        maxFileSize = 5 * 1024 * 1024,        // 5 MB
-        maxRequestSize = 10 * 1024 * 1024     // 10 MB
+        fileSizeThreshold = 1024 * 1024,
+        maxFileSize = 5 * 1024 * 1024,
+        maxRequestSize = 10 * 1024 * 1024
 )
 public class PlaceEditServlet extends HttpServlet {
 

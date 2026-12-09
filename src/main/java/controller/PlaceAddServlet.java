@@ -24,12 +24,11 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
-// Thêm địa điểm mới (hỗ trợ upload ảnh vào thư mục uploads/, chỉ lưu chuỗi đường dẫn vào DB)
 @WebServlet("/place-add")
 @MultipartConfig(
-        fileSizeThreshold = 1024 * 1024,      // 1 MB
-        maxFileSize = 5 * 1024 * 1024,        // 5 MB
-        maxRequestSize = 10 * 1024 * 1024     // 10 MB
+        fileSizeThreshold = 1024 * 1024,
+        maxFileSize = 5 * 1024 * 1024,
+        maxRequestSize = 10 * 1024 * 1024
 )
 public class PlaceAddServlet extends HttpServlet {
 
@@ -144,7 +143,6 @@ public class PlaceAddServlet extends HttpServlet {
             Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
         }
 
-        // Chỉ lưu chuỗi đường dẫn tương đối vào CSDL
         return "uploads/" + fileName;
     }
 }

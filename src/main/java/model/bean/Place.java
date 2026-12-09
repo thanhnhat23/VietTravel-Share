@@ -11,12 +11,11 @@ public class Place {
     private int provinceId;
     private int categoryId;
     private int userId;
-    private String status;   // "pending" | "approved" | "rejected"
+    private String status;
     private int views;
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    // Các trường lấy từ JOIN, dùng để hiển thị
     private String provinceName;
     private String region;
     private String categoryName;

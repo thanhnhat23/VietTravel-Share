@@ -3,7 +3,7 @@ package model.bean;
 public class Province {
     private int provinceId;
     private String provinceName;
-    private String region;   // "Miền Bắc" | "Miền Trung" | "Miền Nam"
+    private String region;
     private String note;
 
     public Province() {

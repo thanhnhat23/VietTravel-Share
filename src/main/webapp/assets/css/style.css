@@ -1,23 +1,16 @@
-/* =========================================================
-   VietTravel Share — Design System & Responsive Stylesheet
-   Palette: Warm Sandstone Canvas + Deep Jade Teal + Terracotta
-   ========================================================= */
-
 :root {
-    /* Surfaces */
+
     --bg-canvas: #FAF8F5;
     --bg-surface: #FFFFFF;
     --bg-subtle: #F3EFE8;
     --bg-hero: #0D4B43;
     --bg-hero-deep: #08332D;
 
-    /* Ink / Typography */
     --ink-primary: #182321;
     --ink-secondary: #43534F;
     --ink-muted: #667773;
     --ink-on-dark: #F7FAF9;
 
-    /* Brand & Accent */
     --brand-primary: #0F5C52;
     --brand-primary-hover: #0B463E;
     --brand-soft: #E6F2F0;
@@ -25,11 +18,9 @@
     --accent-hover: #BC581B;
     --accent-soft: #FDF0E6;
 
-    /* Borders */
     --border-default: #E5DFD5;
     --border-strong: #CEC5B7;
 
-    /* Semantic Status (WCAG AA contrast) */
     --status-approved-bg: #E7F5EE;
     --status-approved-ink: #16613E;
     --status-approved-border: #BCE2CE;
@@ -46,27 +37,22 @@
     --status-info-ink: #164E78;
     --status-info-border: #C1DCF0;
 
-    /* Typography */
     --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
 
-    /* Spacing & Radii */
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --radius-pill: 999px;
+    --radius-sm: 2px;
+    --radius-md: 3px;
+    --radius-lg: 4px;
+    --radius-pill: 3px;
 
-    /* Shadows */
     --shadow-sm: 0 1px 2px rgba(24, 35, 33, 0.06);
     --shadow-md: 0 6px 18px rgba(24, 35, 33, 0.08);
     --shadow-lg: 0 14px 34px rgba(24, 35, 33, 0.12);
 
-    /* Layout */
     --container-max: 1200px;
     --header-height: 68px;
 }
 
-/* Reset & Base */
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -137,9 +123,6 @@ main.page-main {
     padding-bottom: 3.5rem;
 }
 
-/* =========================================================
-   Header & Navigation
-   ========================================================= */
 .site-header {
     position: sticky;
     top: 0;
@@ -288,9 +271,6 @@ main.page-main {
     color: var(--accent-hover);
 }
 
-/* =========================================================
-   Buttons
-   ========================================================= */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -408,9 +388,6 @@ main.page-main {
     pointer-events: none;
 }
 
-/* =========================================================
-   Alerts & Status Badges
-   ========================================================= */
 .alert {
     display: flex;
     align-items: flex-start;
@@ -511,9 +488,6 @@ main.page-main {
     color: var(--brand-primary);
 }
 
-/* =========================================================
-   Hero & Search Filter (Home)
-   ========================================================= */
 .hero-banner {
     background: linear-gradient(135deg, var(--bg-hero-deep) 0%, var(--bg-hero) 65%, #16685D 100%);
     color: var(--ink-on-dark);
@@ -612,9 +586,6 @@ main.page-main {
     color: #FFFFFF;
 }
 
-/* =========================================================
-   Section Headers & Place Card Grid
-   ========================================================= */
 .section-header {
     display: flex;
     flex-wrap: wrap;
@@ -769,9 +740,6 @@ main.page-main {
     color: #D98A1A;
 }
 
-/* =========================================================
-   Place Detail Page
-   ========================================================= */
 .breadcrumb {
     display: flex;
     flex-wrap: wrap;
@@ -910,7 +878,6 @@ main.page-main {
     margin-top: 1rem;
 }
 
-/* Reviews */
 .reviews-section {
     margin-top: 2rem;
 }
@@ -1010,9 +977,6 @@ main.page-main {
     white-space: pre-line;
 }
 
-/* =========================================================
-   Forms & Inputs
-   ========================================================= */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -1102,9 +1066,6 @@ main.page-main {
     background: var(--bg-subtle);
 }
 
-/* =========================================================
-   Auth Pages (Login & Register)
-   ========================================================= */
 .auth-wrapper {
     padding: 2.75rem 0;
     display: flex;
@@ -1187,9 +1148,6 @@ main.page-main {
     text-align: center;
 }
 
-/* =========================================================
-   Place Form (Add / Edit) + Preset SVG Picker
-   ========================================================= */
 .page-header-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1294,9 +1252,6 @@ main.page-main {
     border-top: 1px solid var(--border-default);
 }
 
-/* =========================================================
-   Tables, Stats & Admin Dashboard
-   ========================================================= */
 .admin-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -1470,9 +1425,6 @@ main.page-main {
     margin: 0;
 }
 
-/* =========================================================
-   Empty State
-   ========================================================= */
 .empty-state {
     background: var(--bg-surface);
     border: 1px dashed var(--border-strong);
@@ -1505,9 +1457,6 @@ main.page-main {
     color: var(--ink-muted);
 }
 
-/* =========================================================
-   Footer
-   ========================================================= */
 .site-footer {
     background: var(--bg-surface);
     border-top: 1px solid var(--border-default);
@@ -1562,9 +1511,6 @@ main.page-main {
     font-size: 0.82rem;
 }
 
-/* =========================================================
-   Responsive Breakpoints (1024px, 768px, 480px)
-   ========================================================= */
 @media (max-width: 1024px) {
     .filter-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));

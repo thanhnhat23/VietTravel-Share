@@ -43,10 +43,7 @@
                     <circle cx="12" cy="10" r="2.6"/>
                 </svg>
             </span>
-            <span>
-                VietTravel Share
-                <span class="brand-tagline">34 tỉnh, thành phố Việt Nam</span>
-            </span>
+            <span>VietTravel Share</span>
         </a>
 
         <button type="button"

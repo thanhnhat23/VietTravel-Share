@@ -10,10 +10,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// Truy vấn bảng provinces (34 tỉnh/thành phố sau sáp nhập 2025)
 public class ProvinceDAO {
 
-    // Lấy toàn bộ 34 tỉnh/thành, dùng cho dropdown lọc ở trang chủ và form thêm/sửa địa điểm
     public List<Province> getAllProvinces() throws SQLException {
         List<Province> list = new ArrayList<>();
         String sql = "SELECT province_id, province_name, region, note FROM provinces ORDER BY province_id";
@@ -28,7 +26,6 @@ public class ProvinceDAO {
         return list;
     }
 
-    // Lấy một tỉnh theo id, không có thì trả về null
     public Province getProvinceById(int provinceId) throws SQLException {
         String sql = "SELECT province_id, province_name, region, note FROM provinces WHERE province_id = ?";
 
@@ -44,7 +41,6 @@ public class ProvinceDAO {
         return null;
     }
 
-    // Chuyển một dòng ResultSet thành đối tượng Province
     private Province mapRow(ResultSet rs) throws SQLException {
         Province p = new Province();
         p.setProvinceId(rs.getInt("province_id"));

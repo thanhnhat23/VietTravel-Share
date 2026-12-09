@@ -7,7 +7,6 @@ import model.utils.ValidationUtil;
 import java.sql.SQLException;
 import java.util.List;
 
-// Nghiệp vụ đánh giá: kiểm tra dữ liệu trước khi lưu
 public class ReviewBO {
 
     public static final int MIN_RATING = 1;
@@ -20,8 +19,6 @@ public class ReviewBO {
         return reviewDAO.getReviewsByPlace(placeId);
     }
 
-    // Kiểm tra và lưu đánh giá.
-    // Trả về null nếu thành công, ngược lại trả về câu thông báo lỗi để hiển thị cho người dùng.
     public String addReview(int placeId, int userId, int rating, String comment) throws SQLException {
         if (placeId <= 0) {
             return "Địa điểm không hợp lệ.";

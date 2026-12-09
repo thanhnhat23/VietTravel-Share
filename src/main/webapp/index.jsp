@@ -41,7 +41,7 @@
 <section class="hero-banner" aria-labelledby="hero-heading">
     <div class="container">
         <div class="hero-content">
-            <span class="hero-eyebrow">Bản đồ du lịch cộng đồng • 34 tỉnh, thành phố</span>
+            <span class="hero-eyebrow">VietTravel Share</span>
             <h1 id="hero-heading" class="hero-title">Khám phá những điểm đến đáng nhớ khắp Việt Nam</h1>
             <p class="hero-subtitle">
                 Tìm kiếm theo tỉnh thành, vùng miền, danh mục trải nghiệm và xem đánh giá thực tế từ cộng đồng du khách trước mỗi chuyến đi.
@@ -67,7 +67,7 @@
                 <div class="form-group" style="margin-bottom: 0;">
                     <label for="province_id" class="form-label">Tỉnh / Thành phố</label>
                     <select id="province_id" name="province_id" class="form-select">
-                        <option value="">Tất cả 34 tỉnh/thành</option>
+                        <option value="">Tất cả tỉnh/thành</option>
                         <% if (provinces != null) {
                             for (Province p : provinces) { %>
                         <option value="<%= p.getProvinceId() %>" <%= (p.getProvinceId() == selectedProvinceId) ? "selected" : "" %>>

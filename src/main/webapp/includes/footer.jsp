@@ -18,7 +18,7 @@
                     <span>VietTravel Share</span>
                 </a>
                 <p style="margin: 0.5rem 0 0; max-width: 360px;">
-                    Cộng đồng chia sẻ địa điểm du lịch, trải nghiệm thực tế và đánh giá từ du khách trên khắp 34 tỉnh, thành phố Việt Nam.
+                    Cộng đồng chia sẻ địa điểm du lịch, trải nghiệm thực tế và đánh giá từ du khách trên khắp Việt Nam.
                 </p>
             </div>
 
@@ -44,8 +44,7 @@
         </div>
 
         <div class="footer-bottom">
-            <span>&copy; 2026 VietTravel Share. Xây dựng với Java JSP / Servlet MVC.</span>
-            <span>Dữ liệu hành chính cập nhật 34 tỉnh, thành phố Việt Nam.</span>
+            <span>&copy; 2026 VietTravel Share.</span>
         </div>
     </div>
 </footer>

@@ -10,7 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// Temporary integration implementation on dev for TV2/UI testing (TV4 will expand full CRUD)
 public class CategoryDAO {
 
     public List<Category> getAllCategories() throws SQLException {

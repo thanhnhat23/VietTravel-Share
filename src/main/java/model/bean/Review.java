@@ -6,8 +6,8 @@ public class Review {
     private int reviewId;
     private int placeId;
     private int userId;
-    private String authorName;   // lấy từ JOIN với bảng users
-    private int rating;         // 1 đến 5
+    private String authorName;
+    private int rating;
     private String comment;
     private Timestamp createdAt;
 

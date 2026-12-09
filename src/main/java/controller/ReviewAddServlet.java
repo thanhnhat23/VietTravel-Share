@@ -15,14 +15,12 @@ import model.utils.ValidationUtil;
 
 import java.io.IOException;
 
-// Gửi đánh giá cho một địa điểm. AuthFilter đã chặn khách chưa đăng nhập trước khi vào đây.
 @WebServlet("/review-add")
 public class ReviewAddServlet extends HttpServlet {
 
     private final PlaceBO placeBO = new PlaceBO();
     private final ReviewBO reviewBO = new ReviewBO();
 
-    // Chỉ nhận POST; ai gõ thẳng URL bằng GET thì đưa về trang chủ
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
@@ -44,7 +42,7 @@ public class ReviewAddServlet extends HttpServlet {
         String comment = req.getParameter("comment");
 
         try {
-            // Chỉ cho đánh giá địa điểm có thật và đã được duyệt
+
             Place place = (placeId > 0) ? placeBO.getPlaceById(placeId) : null;
             if (place == null || !place.isApproved()) {
                 resp.sendRedirect(req.getContextPath() + "/home");
@@ -61,7 +59,6 @@ public class ReviewAddServlet extends HttpServlet {
             throw new ServletException("Lỗi khi lưu đánh giá", e);
         }
 
-        // Post/Redirect/Get: chuyển về trang chi tiết để F5 không gửi trùng đánh giá
         resp.sendRedirect(req.getContextPath() + "/place-detail?id=" + placeId + "#reviews");
     }
 }

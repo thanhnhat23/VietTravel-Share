@@ -14,7 +14,6 @@ import model.bo.PlaceBO;
 import java.io.IOException;
 import java.util.List;
 
-// Trang quản lý bài viết của thành viên đang đăng nhập (AuthFilter đã chặn khách)
 @WebServlet("/my-places")
 public class MyPlacesServlet extends HttpServlet {
 

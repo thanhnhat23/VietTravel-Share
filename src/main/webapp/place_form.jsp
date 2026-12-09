@@ -104,7 +104,7 @@
                     <div class="form-group">
                         <label for="province_id" class="form-label">Tỉnh / Thành phố <span class="required-mark">*</span></label>
                         <select id="province_id" name="province_id" class="form-select" required>
-                            <option value="">-- Chọn 1 trong 34 tỉnh/thành --</option>
+                            <option value="">-- Chọn tỉnh / thành phố --</option>
                             <% if (provinces != null) {
                                 for (Province pr : provinces) { %>
                             <option value="<%= pr.getProvinceId() %>" <%= pr.getProvinceId() == provinceVal ? "selected" : "" %>>

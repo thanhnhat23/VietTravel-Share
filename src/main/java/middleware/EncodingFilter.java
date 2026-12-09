@@ -9,7 +9,6 @@ import jakarta.servlet.annotation.WebFilter;
 
 import java.io.IOException;
 
-// Áp dụng cho mọi URL, đặt UTF-8 để hiển thị tiếng Việt không bị lỗi font
 @WebFilter("/*")
 public class EncodingFilter implements Filter {
 

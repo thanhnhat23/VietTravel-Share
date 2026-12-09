@@ -14,7 +14,6 @@ import model.bean.User;
 
 import java.io.IOException;
 
-// Chỉ cho Admin vào các trang /admin/*
 @WebFilter("/admin/*")
 public class AdminFilter implements Filter {
 
@@ -28,12 +27,12 @@ public class AdminFilter implements Filter {
         User user = (session == null) ? null : (User) session.getAttribute("user");
 
         if (user == null) {
-            // Chưa đăng nhập
+
             resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
         if (!user.isAdmin()) {
-            // Đã đăng nhập nhưng không phải admin
+
             resp.sendRedirect(req.getContextPath() + "/home");
             return;
         }

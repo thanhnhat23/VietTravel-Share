@@ -30,9 +30,6 @@
                         <li>&#10003; Chấm sao và bình luận trải nghiệm thực tế</li>
                     </ul>
                 </div>
-                <p style="font-size: 0.82rem; opacity: 0.8;">
-                    Cập nhật đầy đủ 34 tỉnh, thành phố Việt Nam.
-                </p>
             </aside>
 
             <section class="auth-panel" aria-labelledby="login-heading">

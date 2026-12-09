@@ -8,8 +8,8 @@ public class User {
     private String password;
     private String fullname;
     private String email;
-    private String role;      // "user" hoặc "admin"
-    private String status;    // "active" hoặc "locked"
+    private String role;
+    private String status;
     private Timestamp createdAt;
 
     public User() {

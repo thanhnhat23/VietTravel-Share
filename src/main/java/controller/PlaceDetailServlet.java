@@ -17,7 +17,6 @@ import model.utils.ValidationUtil;
 import java.io.IOException;
 import java.util.List;
 
-// Trang chi tiết địa điểm: /place-detail?id=...
 @WebServlet("/place-detail")
 public class PlaceDetailServlet extends HttpServlet {
 
@@ -43,16 +42,13 @@ public class PlaceDetailServlet extends HttpServlet {
                 return;
             }
 
-            // Chủ bài hoặc Admin mới được sửa/xóa
             boolean canModify = (user != null) && placeBO.canModifyPlace(user, place);
 
-            // Bài chưa duyệt (pending/rejected): chỉ chủ bài hoặc Admin được xem
             if (!place.isApproved() && !canModify) {
                 resp.sendRedirect(req.getContextPath() + "/home");
                 return;
             }
 
-            // Tăng lượt xem trong DB và cập nhật luôn số đang hiển thị
             placeBO.incrementViews(placeId);
             place.setViews(place.getViews() + 1);
 
@@ -61,13 +57,12 @@ public class PlaceDetailServlet extends HttpServlet {
             req.setAttribute("place", place);
             req.setAttribute("reviews", reviews);
             req.setAttribute("canModify", canModify);
-            // Chỉ bài đã duyệt mới cho gửi đánh giá
+
             req.setAttribute("canReview", user != null && place.isApproved());
         } catch (Exception e) {
             throw new ServletException("Lỗi khi tải chi tiết địa điểm", e);
         }
 
-        // Lấy thông báo lỗi gửi đánh giá (nếu có) do ReviewAddServlet để lại, hiển thị 1 lần rồi xóa
         if (session != null && session.getAttribute("reviewError") != null) {
             req.setAttribute("error", session.getAttribute("reviewError"));
             session.removeAttribute("reviewError");

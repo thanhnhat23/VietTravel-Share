@@ -6,8 +6,6 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    // Thông số mặc định theo SPEC.md (XAMPP: root, mật khẩu để trống).
-    // Nếu MySQL trên máy bạn có mật khẩu thì sửa biến PASSWORD bên dưới.
     private static final String URL =
             "jdbc:mysql://localhost:3306/travel_share?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh";
     private static final String USER = "root";

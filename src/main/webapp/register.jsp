@@ -26,7 +26,7 @@
                 <div>
                     <span class="hero-eyebrow" style="margin-bottom: 0.5rem;">Tham gia cộng đồng</span>
                     <h2>Tạo tài khoản VietTravel Share</h2>
-                    <p>Cùng đóng góp những điểm đến ấn tượng tại quê hương bạn và lưu giữ nhật ký hành trình trên khắp 34 tỉnh thành.</p>
+                    <p>Cùng đóng góp những điểm đến ấn tượng tại quê hương bạn và lưu giữ nhật ký hành trình khắp Việt Nam.</p>
 
                     <ul class="auth-highlights">
                         <li>&#10003; Miễn phí hoàn toàn cho mọi du khách</li>

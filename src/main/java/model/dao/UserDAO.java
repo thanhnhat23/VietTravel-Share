@@ -10,7 +10,6 @@ import java.sql.SQLException;
 
 public class UserDAO {
 
-    // Chuyển một dòng dữ liệu trong database thành đối tượng User
     private User mapResultSet(ResultSet rs) throws SQLException {
         User user = new User();
 
@@ -26,7 +25,6 @@ public class UserDAO {
         return user;
     }
 
-    // Tìm tài khoản theo username
     public User findByUsername(String username) throws SQLException {
         String sql = "SELECT * FROM users WHERE username = ?";
 
@@ -45,7 +43,6 @@ public class UserDAO {
         return null;
     }
 
-    // Tìm tài khoản theo email
     public User findByEmail(String email) throws SQLException {
         String sql = "SELECT * FROM users WHERE email = ?";
 
@@ -64,7 +61,6 @@ public class UserDAO {
         return null;
     }
 
-    // Kiểm tra username đã tồn tại chưa
     public boolean isUsernameExists(String username) throws SQLException {
         String sql = "SELECT 1 FROM users WHERE username = ? LIMIT 1";
 
@@ -79,7 +75,6 @@ public class UserDAO {
         }
     }
 
-    // Kiểm tra email đã tồn tại chưa
     public boolean isEmailExists(String email) throws SQLException {
         if (email == null || email.trim().isEmpty()) {
             return false;
@@ -98,7 +93,6 @@ public class UserDAO {
         }
     }
 
-    // Thêm tài khoản mới
     public boolean insertUser(User user) throws SQLException {
         String sql = "INSERT INTO users "
                 + "(username, password, fullname, email, role, status) "

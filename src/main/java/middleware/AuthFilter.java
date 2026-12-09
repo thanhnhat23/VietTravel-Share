@@ -12,7 +12,6 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-// Chặn khách (chưa đăng nhập) truy cập các chức năng dành cho thành viên
 @WebFilter(urlPatterns = {"/my-places", "/place-add", "/place-edit", "/place-delete", "/review-add"})
 public class AuthFilter implements Filter {
 

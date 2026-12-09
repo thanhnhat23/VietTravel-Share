@@ -60,9 +60,6 @@ public class PlaceBO {
         }
     }
 
-    /**
-     * Validate và thêm địa điểm mới. Trả về null nếu thành công, ngược lại trả về thông báo lỗi.
-     */
     public String addPlace(Place place, User currentUser) throws SQLException {
         if (currentUser == null) {
             return "Vui lòng đăng nhập để đăng địa điểm.";
@@ -83,7 +80,6 @@ public class PlaceBO {
             place.setImageUrl(ValidationUtil.safeTrim(place.getImageUrl()));
         }
 
-        // Quy tắc SPEC: Admin thêm -> mặc định approved (hoặc chọn trạng thái hợp lệ); User -> luôn pending
         if (currentUser.isAdmin()) {
             place.setStatus(normalizeStatus(place.getStatus(), "approved"));
         } else {
@@ -94,9 +90,6 @@ public class PlaceBO {
         return ok ? null : "Không thể lưu địa điểm. Vui lòng thử lại.";
     }
 
-    /**
-     * Validate và cập nhật địa điểm. Trả về null nếu thành công, ngược lại trả về thông báo lỗi.
-     */
     public String updatePlace(Place place, Place existing, User currentUser) throws SQLException {
         if (!canModifyPlace(currentUser, existing)) {
             return "Bạn không có quyền chỉnh sửa địa điểm này.";
@@ -119,7 +112,6 @@ public class PlaceBO {
             place.setImageUrl(ValidationUtil.safeTrim(place.getImageUrl()));
         }
 
-        // Quy tắc SPEC: User sửa bài -> về pending chờ duyệt lại; Admin có thể chọn trạng thái
         if (currentUser.isAdmin()) {
             place.setStatus(normalizeStatus(place.getStatus(), existing.getStatus()));
         } else {

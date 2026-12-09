@@ -14,7 +14,6 @@ import model.utils.ValidationUtil;
 
 import java.io.IOException;
 
-// Xóa địa điểm qua POST (chỉ chủ bài hoặc Admin mới có quyền)
 @WebServlet("/place-delete")
 public class PlaceDeleteServlet extends HttpServlet {
 

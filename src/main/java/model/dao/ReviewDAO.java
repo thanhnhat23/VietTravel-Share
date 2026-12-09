@@ -10,10 +10,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-// Truy vấn bảng reviews (đánh giá 1-5 sao và bình luận)
 public class ReviewDAO {
 
-    // Lấy các đánh giá của một địa điểm, kèm họ tên người viết, mới nhất lên đầu
     public List<Review> getReviewsByPlace(int placeId) throws SQLException {
         List<Review> list = new ArrayList<>();
         String sql = "SELECT r.review_id, r.place_id, r.user_id, r.rating, r.comment, r.created_at, "
@@ -43,7 +41,6 @@ public class ReviewDAO {
         return list;
     }
 
-    // Thêm một đánh giá mới, trả về true nếu lưu thành công
     public boolean addReview(Review review) throws SQLException {
         String sql = "INSERT INTO reviews (place_id, user_id, rating, comment) VALUES (?, ?, ?, ?)";
 
@@ -57,7 +54,6 @@ public class ReviewDAO {
         }
     }
 
-    // Xóa một đánh giá theo id, trả về true nếu có dòng bị xóa
     public boolean deleteReview(int reviewId) throws SQLException {
         String sql = "DELETE FROM reviews WHERE review_id = ?";
 
