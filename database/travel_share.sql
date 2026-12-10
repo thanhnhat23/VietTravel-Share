@@ -128,10 +128,10 @@ INSERT INTO categories (category_id, category_name, description) VALUES
 
 INSERT INTO users (user_id, username, password, fullname, email, role, status) VALUES
 (1, 'admin',     '123456', 'Quản Trị Viên',   'admin@viettravel.vn',     'admin', 'active'),
-(2, 'minhanh',   '123456', 'Nguyễn Minh Anh', 'minhanh@viettravel.vn',   'user',  'active'),
-(3, 'hoangnam',  '123456', 'Trần Hoàng Nam',  'hoangnam@viettravel.vn',  'user',  'active'),
-(4, 'thuytrang', '123456', 'Lê Thùy Trang',   'thuytrang@viettravel.vn', 'user',  'active'),
-(5, 'quocbao',   '123456', 'Phạm Quốc Bảo',   'quocbao@viettravel.vn',   'user',  'active');
+(2, 'nhat',   '123456', 'Nguyễn Minh Anh', 'nhat@viettravel.vn',   'user',  'active'),
+(3, 'nghia',  '123456', 'Trần Hoàng Nam',  'nghia@viettravel.vn',  'user',  'active'),
+(4, 'uyen', '123456', 'Lê Thùy Trang',   'uyen@viettravel.vn', 'user',  'active'),
+(5, 'nam',   '123456', 'Phạm Quốc Bảo',   'nam@viettravel.vn',   'user',  'active');
 
 -- =====================================================
 -- 5. DU LIEU MAU: 19 DIA DIEM
