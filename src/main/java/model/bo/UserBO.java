@@ -31,6 +31,17 @@ public class UserBO {
         return user;
     }
 
+    // true khi tên đăng nhập và mật khẩu đúng nhưng tài khoản đang bị khóa.
+    // Chỉ báo "bị khóa" khi đã nhập đúng mật khẩu, để không lộ thông tin tài khoản cho người đoán mò.
+    public boolean isLockedAccount(String username, String password) throws SQLException {
+        username = ValidationUtil.safeTrim(username);
+        if (ValidationUtil.isBlank(username) || ValidationUtil.isBlank(password)) {
+            return false;
+        }
+        User user = userDAO.findByUsername(username);
+        return user != null && password.equals(user.getPassword()) && user.isLocked();
+    }
+
     public boolean isUsernameExists(String username) throws SQLException {
         if (ValidationUtil.isBlank(username)) {
             return false;
@@ -45,32 +56,58 @@ public class UserBO {
         return userDAO.isEmailExists(ValidationUtil.safeTrim(email));
     }
 
+    // Giữ lại cho code cũ: không có ô nhập lại mật khẩu thì coi như nhập lại khớp.
     public boolean register(String username, String password, String fullname, String email)
             throws SQLException {
+        return registerWithMessage(username, password, password, fullname, email) == null;
+    }
+
+    // Đăng ký tài khoản mới. Trả về null nếu thành công, ngược lại trả về câu báo lỗi cụ thể.
+    // Thứ tự kiểm tra theo thứ tự các ô trên form register.jsp.
+    public String registerWithMessage(String username, String password, String confirmPassword,
+                                      String fullname, String email) throws SQLException {
         username = ValidationUtil.safeTrim(username);
         fullname = ValidationUtil.safeTrim(fullname);
         email = ValidationUtil.safeTrim(email);
 
-        if (ValidationUtil.isBlank(username)
-                || ValidationUtil.isBlank(password)
-                || ValidationUtil.isBlank(fullname)) {
-            return false;
+        if (ValidationUtil.isBlank(fullname)) {
+            return "Vui lòng nhập họ và tên.";
         }
-        if (username.length() < 3 || password.length() < 4) {
-            return false;
+        if (fullname.length() > 100) {
+            return "Họ và tên tối đa 100 ký tự.";
         }
-        if (username.length() > 50 || password.length() > 100
-                || fullname.length() > 100 || email.length() > 100) {
-            return false;
+        if (ValidationUtil.isBlank(username)) {
+            return "Vui lòng nhập tên đăng nhập.";
+        }
+        if (username.length() < 3) {
+            return "Tên đăng nhập phải có ít nhất 3 ký tự.";
+        }
+        if (username.length() > 50) {
+            return "Tên đăng nhập tối đa 50 ký tự.";
+        }
+        if (email.length() > 100) {
+            return "Email tối đa 100 ký tự.";
         }
         if (!email.isEmpty() && !ValidationUtil.isValidEmail(email)) {
-            return false;
+            return "Email không hợp lệ.";
+        }
+        if (ValidationUtil.isBlank(password)) {
+            return "Vui lòng nhập mật khẩu.";
+        }
+        if (password.length() < 4) {
+            return "Mật khẩu phải có ít nhất 4 ký tự.";
+        }
+        if (password.length() > 100) {
+            return "Mật khẩu tối đa 100 ký tự.";
+        }
+        if (!password.equals(confirmPassword)) {
+            return "Mật khẩu nhập lại không khớp.";
         }
         if (userDAO.isUsernameExists(username)) {
-            return false;
+            return "Tên đăng nhập này đã được sử dụng, vui lòng chọn tên khác.";
         }
         if (!email.isEmpty() && userDAO.isEmailExists(email)) {
-            return false;
+            return "Email này đã được dùng cho một tài khoản khác.";
         }
 
         User user = new User();
@@ -81,7 +118,7 @@ public class UserBO {
         user.setRole(ROLE_USER);
         user.setStatus(STATUS_ACTIVE);
 
-        return userDAO.insertUser(user);
+        return userDAO.insertUser(user) ? null : "Không thể tạo tài khoản, vui lòng thử lại.";
     }
 
     public List<User> getAllUsers() throws SQLException {

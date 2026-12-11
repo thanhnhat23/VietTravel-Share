@@ -181,6 +181,8 @@
                                         <form action="<%= ctxPath %>/admin/places" method="post" class="inline-form">
                                             <input type="hidden" name="action" value="approve">
                                             <input type="hidden" name="place_id" value="<%= p.getPlaceId() %>">
+                                            <input type="hidden" name="keyword" value="<%= ValidationUtil.escapeHtml(keyword) %>">
+                                            <input type="hidden" name="status" value="<%= ValidationUtil.escapeHtml(statusFilter) %>">
                                             <button type="submit" class="btn btn-success btn-sm">Duyệt</button>
                                         </form>
                                     <% } %>
@@ -188,6 +190,8 @@
                                         <form action="<%= ctxPath %>/admin/places" method="post" class="inline-form">
                                             <input type="hidden" name="action" value="reject">
                                             <input type="hidden" name="place_id" value="<%= p.getPlaceId() %>">
+                                            <input type="hidden" name="keyword" value="<%= ValidationUtil.escapeHtml(keyword) %>">
+                                            <input type="hidden" name="status" value="<%= ValidationUtil.escapeHtml(statusFilter) %>">
                                             <button type="submit" class="btn btn-warning btn-sm">Từ chối</button>
                                         </form>
                                     <% } %>
@@ -196,6 +200,8 @@
                                           onsubmit="return confirm('Xóa vĩnh viễn địa điểm này và các bình luận liên quan?');">
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="place_id" value="<%= p.getPlaceId() %>">
+                                        <input type="hidden" name="keyword" value="<%= ValidationUtil.escapeHtml(keyword) %>">
+                                        <input type="hidden" name="status" value="<%= ValidationUtil.escapeHtml(statusFilter) %>">
                                         <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
                                     </form>
                                 </div>

@@ -32,6 +32,8 @@ import java.nio.file.StandardCopyOption;
 )
 public class PlaceAddServlet extends HttpServlet {
 
+    static final String IMAGE_TOO_LARGE_MSG = "Ảnh tải lên quá lớn. Vui lòng chọn ảnh tối đa 5 MB.";
+
     private final PlaceBO placeBO = new PlaceBO();
     private final ProvinceBO provinceBO = new ProvinceBO();
     private final CategoryBO categoryBO = new CategoryBO();
@@ -54,6 +56,18 @@ public class PlaceAddServlet extends HttpServlet {
         User user = (session == null) ? null : (User) session.getAttribute("user");
         if (user == null) {
             resp.sendRedirect(req.getContextPath() + "/login");
+            return;
+        }
+
+        // Ảnh quá 5 MB: Tomcat không đọc được form, nên báo lỗi và mở lại form thay vì lỗi 500
+        if (isUploadTooLarge(req)) {
+            req.setAttribute("error", IMAGE_TOO_LARGE_MSG);
+            try {
+                loadFormLookups(req);
+            } catch (Exception e) {
+                throw new ServletException("Lỗi khi tải dữ liệu biểu mẫu", e);
+            }
+            req.getRequestDispatcher("/place_form.jsp").forward(req, resp);
             return;
         }
 
@@ -101,6 +115,17 @@ public class PlaceAddServlet extends HttpServlet {
     private void loadFormLookups(HttpServletRequest req) throws Exception {
         req.setAttribute("provinces", provinceBO.getAllProvinces());
         req.setAttribute("categories", categoryBO.getAllCategories());
+    }
+
+    // Khi file vượt maxFileSize / maxRequestSize, Tomcat ném IllegalStateException ở getPart(s)
+    // và bỏ toàn bộ dữ liệu form (getParameter trả về null).
+    static boolean isUploadTooLarge(HttpServletRequest req) throws IOException, ServletException {
+        try {
+            req.getParts();
+            return false;
+        } catch (IllegalStateException e) {
+            return true;
+        }
     }
 
     static String saveUploadedImage(HttpServletRequest req) throws IOException, ServletException {

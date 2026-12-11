@@ -68,10 +68,23 @@ public class PlaceEditServlet extends HttpServlet {
         }
 
         int placeId = ValidationUtil.parseIntOrDefault(req.getParameter("place_id"), 0);
+        if (placeId <= 0) {
+            // Khi ảnh quá lớn, dữ liệu form bị bỏ hết; id vẫn còn trên URL (place-edit?id=...)
+            placeId = ValidationUtil.parseIntOrDefault(req.getParameter("id"), 0);
+        }
         try {
             Place existing = placeBO.getPlaceById(placeId);
             if (existing == null || !placeBO.canModifyPlace(user, existing)) {
                 resp.sendRedirect(req.getContextPath() + "/my-places");
+                return;
+            }
+
+            if (PlaceAddServlet.isUploadTooLarge(req)) {
+                req.setAttribute("error", PlaceAddServlet.IMAGE_TOO_LARGE_MSG);
+                req.setAttribute("place", existing);
+                req.setAttribute("isEdit", Boolean.TRUE);
+                loadFormLookups(req);
+                req.getRequestDispatcher("/place_form.jsp").forward(req, resp);
                 return;
             }
 
