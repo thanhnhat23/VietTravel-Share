@@ -68,7 +68,7 @@
         <div class="alert alert-error" role="alert"><%= ValidationUtil.escapeHtml(errorMsg) %></div>
     <% } %>
 
-    <form action="<%= ctxPath %>/<%= isEdit ? "place-edit" : "place-add" %>"
+    <form action="<%= ctxPath %>/<%= isEdit ? "place-edit" : "place-add" %><%= (isEdit && place != null) ? "?id=" + place.getPlaceId() : "" %>"
           method="post"
           enctype="multipart/form-data">
         <% if (isEdit && place != null) { %>
@@ -181,7 +181,7 @@
                            name="imageFile"
                            class="form-control"
                            accept="image/*">
-                    <span class="form-hint">Hỗ trợ JPG, PNG, WebP. Ảnh tải lên sẽ lưu vào thư mục <code>uploads/</code> và chỉ lưu chuỗi đường dẫn vào CSDL.</span>
+                    <span class="form-hint">Hỗ trợ JPG, PNG, WebP, tối đa 5 MB. Ảnh tải lên sẽ lưu vào thư mục <code>uploads/</code> và chỉ lưu chuỗi đường dẫn vào CSDL.</span>
                 </div>
             </aside>
         </div>
@@ -198,6 +198,11 @@
             fileInput.addEventListener("change", function () {
                 var file = fileInput.files && fileInput.files[0];
                 if (!file) return;
+                if (file.size > 5 * 1024 * 1024) {
+                    alert("Ảnh vượt quá 5 MB, vui lòng chọn ảnh nhỏ hơn.");
+                    fileInput.value = "";
+                    return;
+                }
                 var reader = new FileReader();
                 reader.onload = function (ev) {
                     preview.src = ev.target.result;

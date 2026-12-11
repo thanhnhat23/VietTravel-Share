@@ -42,8 +42,10 @@ public class LoginServlet extends HttpServlet {
             User user = userBO.login(username, password);
 
             if (user == null) {
-                request.setAttribute("error",
-                        "Tên đăng nhập hoặc mật khẩu không chính xác, hoặc tài khoản đã bị khóa.");
+                String error = userBO.isLockedAccount(username, password)
+                        ? "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên."
+                        : "Tên đăng nhập hoặc mật khẩu không chính xác.";
+                request.setAttribute("error", error);
 
                 request.getRequestDispatcher("/login.jsp")
                        .forward(request, response);

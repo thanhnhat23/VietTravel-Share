@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import model.bo.UserBO;
+import model.utils.ValidationUtil;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -36,20 +37,24 @@ public class RegisterServlet extends HttpServlet {
         String password = request.getParameter("password");
         String fullname = request.getParameter("fullname");
         String email = request.getParameter("email");
+        String confirmPassword = request.getParameter("confirmPassword");
 
         try {
-            boolean success = userBO.register(
-                    username, password, fullname, email
+            String error = userBO.registerWithMessage(
+                    username, password, confirmPassword, fullname, email
             );
 
-            if (success) {
+            if (error == null) {
                 response.sendRedirect(
                         request.getContextPath()
                         + "/login?registered=true"
                 );
             } else {
-                request.setAttribute("error",
-                        "Thông tin không hợp lệ hoặc tài khoản đã tồn tại.");
+                request.setAttribute("error", error);
+                // Giữ lại các ô đã nhập (trừ mật khẩu) để người dùng không phải gõ lại
+                request.setAttribute("username", ValidationUtil.safeTrim(username));
+                request.setAttribute("fullname", ValidationUtil.safeTrim(fullname));
+                request.setAttribute("email", ValidationUtil.safeTrim(email));
 
                 request.getRequestDispatcher("/register.jsp")
                        .forward(request, response);
